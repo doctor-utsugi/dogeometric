@@ -52,8 +52,5 @@ Releases: `scripts/release.sh [linux] [windows] [macos]` (needs Godot's .NET exp
 
 GPL-3.0-or-later; see `LICENSE`.
 
-The project follows the guidelines of doctor-utsugi's
-[LLM Manifesto](https://example.invalid).
-
 Dogeometric is an independent project. It is not affiliated with, endorsed by or connected to Trimble Inc.
 SketchUp is a trademark of Trimble Inc.; the name is used here only to describe what Dogeometric is compatible with.

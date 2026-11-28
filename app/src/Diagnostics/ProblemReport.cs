@@ -16,7 +16,8 @@ namespace Dogeometric.App.Diagnostics;
 /// saved as a folder and zip under Documents › Dogeometric Reports and sent to the developers.</summary>
 public static partial class ProblemReport
 {
-    private const string UploadUrl = "https://example.invalid";
+    // Where reports go, set per install; with none, reports are only kept as a zip to send by hand.
+    private static readonly string UploadUrl = System.Environment.GetEnvironmentVariable("DOGEOMETRIC_REPORT_URL") ?? "";
     // Ships in a public repo, so it only keeps off stray spam; the server also caps size and rate.
     private const string UploadKey = "6fcf8a76d299734f73aa2b1497f23690";
     private const long MaxUploadBytes = 50L * 1024 * 1024;
@@ -83,6 +84,8 @@ public static partial class ProblemReport
     {
         try
         {
+            if (UploadUrl == "")
+                return "Not sent: no report server is set (DOGEOMETRIC_REPORT_URL); the zip is kept, to send by hand.";
             var bytes = new FileInfo(zip).Length;
             if (bytes > MaxUploadBytes)
                 return $"Not sent: the report is {bytes / 1048576} MB, over the {MaxUploadBytes / 1048576} MB limit; the zip is kept, to send by hand.";
